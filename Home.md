@@ -13,8 +13,20 @@ nRF9160のSDKであるnRFConnect SDKと併せて使用します。
 
 ## リファレンス
 
+```
++- include
+|   +- sipf
+|        +- cert
++- src
++- zephyr
+```
+
 本ライブラリには、さくらのモノプラットフォームの以下の機能に対応したクライアントが含まれています。
 
 - [SIPF_AUTH: SIM(IPアドレス)認証クライアント](SIPF_AUTH)
 - [SIPF_OBJECT: オブジェクト送受信クライアント](SIPF_OBJECT)
 - [SIPF_FILE: ファイル送受信クライアント](SIPF_FILE)
+
+また、各クライアントが共通で使用する以下の機能がふくまれます。
+
+- [HTTPクライアント](sipf_client_http)
