@@ -15,8 +15,8 @@ typedef int (*sipfFileDownload_cb_t)(uint8_t *buff, size_t len);
 
 |  | 引数 | 説明 |
 |---|---|---|
-| [in]`buff` | 部分ダウンロードで取得したペイロードを格納したバッファ | |
-| [in]`len` | バッファに格納されたペイロード長 | バイト単位 |
+| `buff` | [in]部分ダウンロードで取得したペイロードを格納したバッファ | |
+| `len` | [in]バッファに格納されたペイロード長 | バイト単位 |
 
 | 戻り値 | 説明 |
 |---|---|
@@ -36,9 +36,9 @@ int SipfFileRequestDownloadURL(const char *file_id, char *url, int sz_url);
 
 |  | 引数 | 説明 |
 |---|---|---|
-| [in]`file_id` | ダウンロード対象のファイルID | NULL終端文字列で指定 |
-| [out]`url` | URLを格納するバッファ |  |
-| [in]`sz_url` | urlバッファのサイズ | Byte単位で指定 |
+| `file_id` | [in]ダウンロード対象のファイルID | NULL終端文字列で指定 |
+| `url` | [out]URLを格納するバッファ |  |
+| `sz_url` | [in]urlバッファのサイズ | Byte単位で指定 |
 
 | 戻り値 | 説明 |
 |---|---|
@@ -54,9 +54,9 @@ int SipfFileRequestUploadURL(const char *file_id, char *url, int sz_url);
 
 |  | 引数 | 説明 |
 |---|---|---|
-| [in]`file_id` | アップロード対象のファイルID | NULL終端文字列で指定 |
-| [out]`url` | URLを格納するバッファ |  |
-| [in]`sz_url` | urlバッファのサイズ | Byte単位で指定 |
+| `file_id` | [in]アップロード対象のファイルID | NULL終端文字列で指定 |
+| `url` | [out]URLを格納するバッファ |  |
+| `sz_url` | [in]urlバッファのサイズ | Byte単位で指定 |
 
 | 戻り値 | 説明 |
 |---|---|
@@ -71,7 +71,7 @@ int SipfFileUploadComplete(const char *file_id);
 
 |  | 引数 | 説明 |
 |---|---|---|
-| [in]`file_id` | アップロード完了通知の対象のファイルID | NULL終端文字列で指定 |
+| `file_id` | [in]アップロード完了通知の対象のファイルID | NULL終端文字列で指定 |
 
 | 戻り値 | 説明 |
 |---|---|
@@ -86,10 +86,10 @@ int SipfFileUpload(char *file_id, uint8_t *buff, http_payload_cb_t cb, int sz_pa
 
 |  | 引数 | 説明 |
 |---|---|---|
-| [in]`file_id` | アップロード対象のファイルID | NULL終端文字列で指定 |
-| [in]`buff` | アップロードするファイルの内容を格納しているバッファ | バッファへのポインタを指定。`cb`を指定している場合NULLを指定することができる。 |
-| [in]`cb` | アップロード処理を行うコールバック関数 | 関数ポインタを指定。NULLの場合`buff`の内容を送信する。 |
-| [in]`sz_payload` | ファイルのサイズ | Byte単位で指定 |
+| `file_id` | [in]アップロード対象のファイルID | NULL終端文字列で指定 |
+| `buff` | [in]アップロードするファイルの内容を格納しているバッファ | バッファへのポインタを指定。`cb`を指定している場合NULLを指定することができる。 |
+| `cb` | [in]アップロード処理を行うコールバック関数 | 関数ポインタを指定。NULLの場合`buff`の内容を送信する。 |
+| `sz_payload` | [in]ファイルのサイズ | Byte単位で指定 |
 
 | 戻り値 | 説明 |
 |---|---|
@@ -109,10 +109,10 @@ int SipfFileDownload(const char *file_id, uint8_t *buff, size_t sz_download, sip
 
 |  | 引数 | 説明 |
 |---|---|---|
-| [in]`file_id` |ダウンロード対象のファイルID | NULL終端文字列で指定 |
-| [RESERVED]`buff` | `RESERVED` | NULLを指定 |
-| [in]`sz_download` | 部分ダウンロードのサイズ | Byte単位で指定 |
-| [in]`cb` | 部分ダウンロードコールバック関数 | 部分ダウンロード完了ごとに呼び出される |
+| `file_id` | [in]ダウンロード対象のファイルID | NULL終端文字列で指定 |
+| `buff` | `RESERVED` | NULLを指定 |
+| `sz_download` | [in]部分ダウンロードのサイズ | Byte単位で指定 |
+| `cb` | [in]部分ダウンロードコールバック関数 | 部分ダウンロード完了ごとに呼び出される |
 
 | 戻り値 | 説明 |
 |---|---|
