@@ -1,5 +1,7 @@
 # SIPF_OBJECT: オブジェクト送受信クライアント
 
+SIPF_OBJECTプロトコルでオブジェクトを送信/受信する機能を提供します。
+
 ## sipf/sipf_object.h
 
 ### マクロ
@@ -116,8 +118,19 @@ int SipfObjectParse(uint8_t *raw_buff, const uint16_t raw_len, SipfObjectObject 
 | 実行成否 | 成功: 0、失敗: -1 |
 
 #### オブジェクト送信データの生成
-オブジェクト送信時に送るデータを生成する。
+オブジェクト送信時に送るデータを生成します。
 
 ```c
 int SipfObjectCreateObjUpPayload(uint8_t *raw_buff, uint16_t sz_raw_buff, SipfObjectObject *objs, uint8_t obj_qty);
 ```
+
+|  | 引数 | 説明 |
+|---|---|---|
+| raw_buff | [out]送信データを格納するバッファ | データを格納するバッファへのポインタを指定する |
+| sz_raw_buff | [in]送信データを格納するバッファのサイズ | |
+| objs | [in]送信するオブジェクトのリスト | リスト(=配列)へのポインタを指定する |
+| obj_qty | [in]送信するオブジェクトの数 | |
+
+| 戻り値 | 説明 |
+|---|---|
+| バッファに格納したデータ長 | 成功: データ長、失敗: -1 |
