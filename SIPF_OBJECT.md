@@ -23,7 +23,7 @@ SIPF_OBJECTプロトコルでオブジェクトを送信/受信する機能を�
 | OBJ_TYPE_STR_UTF8 | 文字列(UTF-8)     | 0x20 |
 
 ### 型定義
-#### オブジェクト
+#### オブジェクト - `SipfObjectObject`
 送受信するオブジェクトを表す構造体。
 
 ```c
@@ -38,12 +38,12 @@ typedef struct
 
 | メンバー | |
 |---|---|
-| obj_type | オブジェクトのデータ型を指定する。 SIPF_OBJECTデータ型マクロ(OBJ_TYPE_*)のいずれかを指定する。 |
-| obj_tagid | タグIDを指定する。 |
-| value_len | 値の長さを指定する。 |
-| value | 値を格納しているバッファへのポインタを指定する。マルチバイト型の値はリトルエンディアンであることを想定している。 |
+| `obj_type` | オブジェクトのデータ型を指定する。 SIPF_OBJECTデータ型マクロ(OBJ_TYPE_*)のいずれかを指定する。 |
+| `obj_tagid` | タグIDを指定する。 |
+| `value_len` | 値の長さを指定する。 |
+| `value` | 値を格納しているバッファへのポインタを指定する。マルチバイト型の値はリトルエンディアンであることを想定している。 |
 
-### OTID
+### OTID - `SipfObjectOtid`
 オブジェクトの送信/受信を一意に表すID。
 
 ```c
@@ -56,11 +56,11 @@ typedef struct
 
 | メンバー | |
 |---|---|
-| value | OTIDを格納するバッファ。 |
+| `value` | OTIDを格納するバッファ。 |
 
 ### 関数定義
 
-#### オブジェクト送信
+#### オブジェクト送信 - `SipfObjClientObjUpRaw()`
 バッファで指定された内容を送信する。  
 送信内容は[SIPF_OBJECTプロトコル]()の[OBJ_UPコマンド]()の仕様に従う必要があります。  
 
@@ -72,15 +72,15 @@ int SipfObjClientObjUpRaw(uint8_t *payload_buffer, uint16_t size, SipfObjectOtid
 
 |  | 引数 | 説明 |
 |---|---|---|
-| payload_buffer | [in]送信するペイロードを格納しているバッファへのポインタ | |
-| size | [in]ペイロード長 | Byte単位で指定。最大1012Byte |
-| otid | [out]送信を識別するOTID |
+| `payload_buffer` | [in]送信するペイロードを格納しているバッファへのポインタ | |
+| `size` | [in]ペイロード長 | Byte単位で指定。最大1012Byte |
+| `otid` | [out]送信を識別するOTID |
 
 | 戻り値 | 説明 |
 |---|---|
 | 実行成否 | 成功: 0、失敗: 0以外 失敗時の値はZephyr OSのhttp_clientライブラリのhttp_client_req()の戻り値、socketのerrnoの負の値など |
 
-#### オブジェクト受信
+#### オブジェクト受信 - `SipfObjClientObjDown()`
 [SIPF_OBJECTプロトコル]()の[OBJ_DOWNコマンド]()でオブジェクトを受信します。  
 
 ```c
@@ -89,18 +89,18 @@ int SipfObjClientObjDown(SipfObjectOtid *otid, uint8_t *remains, uint8_t *objqty
 
 |  | 引数 | 説明 |
 |---|---|---|
-| otid | [out]受信を識別するOTID | OTIDを格納する変数へのポインタを指定する |
-| remains | [out]未受信の有無 | 0: 未受信なし, 1: 未受信あり |
-| objqty | [out]受信したオブジェクト数 | オブジェクト数を格納する変数へのポインタを指定する |
-| p_objs | [out]受信バッファ内のオブジェクトへのポインタ | ポインタ変数へのポインタを指定する |
-| p_user_send_datetime | [out]受信バッファ内の`ユーザー送信時刻`へのポインタ | ポインタ変数へのポインタを指定する |
-| p_recv_datetime | [out]受信バッファ内の`サーバー受信時刻`へのポインタ | ポインタ変数へのポインタを指定する |
+| `otid` | [out]受信を識別するOTID | OTIDを格納する変数へのポインタを指定する |
+| `remains` | [out]未受信の有無 | 0: 未受信なし, 1: 未受信あり |
+| `objqty` | [out]受信したオブジェクト数 | オブジェクト数を格納する変数へのポインタを指定する |
+| `p_objs` | [out]受信バッファ内のオブジェクトへのポインタ | ポインタ変数へのポインタを指定する |
+| `p_user_send_datetime` | [out]受信バッファ内の`ユーザー送信時刻`へのポインタ | ポインタ変数へのポインタを指定する |
+| `p_recv_datetime` | [out]受信バッファ内の`サーバー受信時刻`へのポインタ | ポインタ変数へのポインタを指定する |
 
 | 戻り値 | 説明 |
 |---|---|
 | 実行成否 | 成功: 0、失敗: 0以外 失敗時の値はZephyr OSのhttp_clientライブラリのhttp_client_req()の戻り値、socketのerrnoの負の値など |
 
-#### オブジェクト受信結果の解析
+#### オブジェクト受信結果の解析 - `SipfObjectParse()`
 オブジェクトの生データをパースしてSipfObjectObject構造体に格納します。  
 
 ```c
@@ -109,15 +109,15 @@ int SipfObjectParse(uint8_t *raw_buff, const uint16_t raw_len, SipfObjectObject 
 
 |  | 引数 | 説明 |
 |---|---|---|
-| raw_buff | [in]オブジェクトの内容を格納したバッファ | バッファへのポインタを指定する |
-| raw_len | [in]オブジェクトの内容を格納したバッファのサイズ |  |
-| obj | [out]オブジェクト | オブジェクトを格納する変数へのポインタを指定する |
+| `raw_buff` | [in]オブジェクトの内容を格納したバッファ | バッファへのポインタを指定する |
+| `raw_len` | [in]オブジェクトの内容を格納したバッファのサイズ |  |
+| `obj` | [out]オブジェクト | オブジェクトを格納する変数へのポインタを指定する |
 
 | 戻り値 | 説明 |
 |---|---|
 | 実行成否 | 成功: 0、失敗: -1 |
 
-#### オブジェクト送信データの生成
+#### オブジェクト送信データの生成 - `SipfObjectCreateObjUpPayload()`
 オブジェクト送信時に送るデータを生成します。
 
 ```c
@@ -126,10 +126,10 @@ int SipfObjectCreateObjUpPayload(uint8_t *raw_buff, uint16_t sz_raw_buff, SipfOb
 
 |  | 引数 | 説明 |
 |---|---|---|
-| raw_buff | [out]送信データを格納するバッファ | データを格納するバッファへのポインタを指定する |
-| sz_raw_buff | [in]送信データを格納するバッファのサイズ | |
-| objs | [in]送信するオブジェクトのリスト | リスト(=配列)へのポインタを指定する |
-| obj_qty | [in]送信するオブジェクトの数 | |
+| `raw_buff` | [out]送信データを格納するバッファ | データを格納するバッファへのポインタを指定する |
+| `sz_raw_buff` | [in]送信データを格納するバッファのサイズ | |
+| `objs` | [in]送信するオブジェクトのリスト | リスト(=配列)へのポインタを指定する |
+| `obj_qty` | [in]送信するオブジェクトの数 | |
 
 | 戻り値 | 説明 |
 |---|---|
