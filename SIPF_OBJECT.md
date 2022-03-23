@@ -99,9 +99,21 @@ int SipfObjClientObjDown(SipfObjectOtid *otid, uint8_t *remains, uint8_t *objqty
 | 実行成否 | 成功: 0、失敗: 0以外 失敗時の値はZephyr OSのhttp_clientライブラリのhttp_client_req()の戻り値、socketのerrnoの負の値など |
 
 #### オブジェクト受信結果の解析
+オブジェクトの生データをパースしてSipfObjectObject構造体に格納します。  
+
 ```c
 int SipfObjectParse(uint8_t *raw_buff, const uint16_t raw_len, SipfObjectObject *obj);
 ```
+
+|  | 引数 | 説明 |
+|---|---|---|
+| raw_buff | [in]オブジェクトの内容を格納したバッファ | バッファへのポインタを指定する |
+| raw_len | [in]オブジェクトの内容を格納したバッファのサイズ |  |
+| obj | [out]オブジェクト | オブジェクトを格納する変数へのポインタを指定する |
+
+| 戻り値 | 説明 |
+|---|---|
+| 実行成否 | 成功: 0、失敗: -1 |
 
 #### オブジェクト送信データの生成
 オブジェクト送信時に送るデータを生成する。
