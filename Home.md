@@ -9,6 +9,7 @@ nRF9160のSDKであるnRFConnect SDKと併せて使用します。
 本ライブラリを使用したサンプルプログラムは以下の通りです。
 
 - [オブジェクト送信](https://github.com/sakura-internet/sipf-lib_sample_app_tx_nrf9160)
+- [オブジェクト受信](https://github.com/sakura-internet/sipf-lib_sample_app_rx_nrf9160)
 
 サンプルプログラムは随時追加する予定です。
 
