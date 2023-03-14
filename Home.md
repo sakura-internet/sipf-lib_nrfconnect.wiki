@@ -4,12 +4,33 @@
 
 nRF9160のSDKであるnRFConnect SDKと併せて使用します。
 
+## バージョン一覧
+
+確認済みの本ライブラリのバージョンと対応するnRFConnect SDKのバージョンの組み合わせは以下のとおりです。
+
+| ライブラリバージョン | nRFConnect SDKバージョン |
+|---|---|
+| [v230309](https://github.com/sakura-internet/sipf-lib_nrfconnect/releases/tag/v230309) | v2.2.0, v2.3.0 |
+| [v221015](https://github.com/sakura-internet/sipf-lib_nrfconnect/releases/tag/v221015) | v1.7.1 |
+
 ## サンプルプログラム
 
 本ライブラリを使用したサンプルプログラムは以下の通りです。
 
-- [オブジェクト送信](https://github.com/sakura-internet/sipf-lib_sample_app_tx_nrf9160)
-- [オブジェクト受信](https://github.com/sakura-internet/sipf-lib_sample_app_rx_nrf9160)
+### [オブジェクト送信](https://github.com/sakura-internet/sipf-lib_sample_app_tx_nrf9160)
+
+| サンプルプログラムバージョン | nRFConnect SDKバージョン |
+|---|---|
+| [v230310](https://github.com/sakura-internet/sipf-lib_sample_app_tx_nrf9160/releases/tag/v230310) | v2.3.0 |
+| [v220530](https://github.com/sakura-internet/sipf-lib_sample_app_tx_nrf9160/releases/tag/v220530) | v1.7.1 |
+
+### [オブジェクト受信](https://github.com/sakura-internet/sipf-lib_sample_app_rx_nrf9160)
+
+| サンプルプログラムバージョン | nRFConnect SDKバージョン |
+|---|---|
+| [v230310](https://github.com/sakura-internet/sipf-lib_sample_app_rx_nrf9160/releases/tag/v230310) | v2.3.0 |
+| [v220530](https://github.com/sakura-internet/sipf-lib_sample_app_rx_nrf9160/releases/tag/v220530) | v1.7.1 |
+
 
 サンプルプログラムは随時追加する予定です。
 
