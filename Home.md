@@ -70,13 +70,13 @@ Zephyr OSプロジェクトの設定ファイルprj.confで使用する設定パ
 | パラメータ | 説明 | 型 | 値 | デフォルト |
 |---|---|---|---|---|
 | `CONFIG_SIPF` | モノプラライブラリ使用/不使用 | bool | 使用する場合は`y`、使用しない場合は`n` | `n` |
-| `CONFIG_SIPF_AUTH_HOST` | SIPF_AUTHクライアントの接続先ホスト名 | string | (なし) |
-| `CONFIG_SIPF_AUTH_PATH` | SIPF_AUTHクライアントのエントリポイントのパス名 | string | (なし) |
+| `CONFIG_SIPF_AUTH_HOST` | SIPF_AUTHクライアントの接続先ホスト名 | string | | auth.sipf.iot.sakura.ad.jp |
+| `CONFIG_SIPF_AUTH_PATH` | SIPF_AUTHクライアントのエントリポイントのパス名 | string | | /v0/session_key |
 | `CONFIG_SIPF_AUTH_DISABLE_SSL` | SIPF_AUTHクライアントのSSL/TLSを無効にする | bool | 無効にする場合は`y`、無効にしない場合は`n` | `n` |
-| `CONFIG_SIPF_CONNECTOR_HTTP_HOST` | SIPF_OBJECTクライアントの接続先ホスト名 | string | (なし) |
-| `CONFIG_SIPF_CONNECTOR_PATH` | SIPF_OBJECTクライアントのエントリポイントのパス名 | string | (なし) |
+| `CONFIG_SIPF_CONNECTOR_HTTP_HOST` | SIPF_OBJECTクライアントの接続先ホスト名 | string | | connector.sipf.iot.sakura.ad.jp |
+| `CONFIG_SIPF_CONNECTOR_PATH` | SIPF_OBJECTクライアントのエントリポイントのパス名 | string | | /v0 |
 | `CONFIG_SIPF_CONNECTOR_DISABLE_SSL` | SIPF_OBJECTクライアントのSSL/TLSを無効にする | bool | 無効にする場合は`y`、無効にしない場合は`n` | `n` |
-| `CONFIG_SIPF_FILE_REQ_URL_HOST` | SIPF_FILEクライアントの接続先ホスト名 | string | (なし) |
-| `CONFIG_SIPF_FILE_REQ_URL_PATH` | SIPF_AUTHクライアントのエントリポイントのパス名 | string | (なし) |
+| `CONFIG_SIPF_FILE_REQ_URL_HOST` | SIPF_FILEクライアントの接続先ホスト名 | string | | file.sipf.iot.sakura.ad.jp |
+| `CONFIG_SIPF_FILE_REQ_URL_PATH` | SIPF_AUTHクライアントのエントリポイントのパス名 | string | | /v1/files/%s/ |
 
 有効な設定値については[サンプルプログラムのprj.conf](https://github.com/sakura-internet/sipf-lib_sample_app_tx_nrf9160/blob/540b2edf3698af0e185830b036ff22d4e46eb491/prj.conf#L67-L74)を参考にしてください。
