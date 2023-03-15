@@ -31,6 +31,17 @@ nRF9160のSDKであるnRFConnect SDKと併せて使用します。
 | [v230310](https://github.com/sakura-internet/sipf-lib_sample_app_rx_nrf9160/releases/tag/v230310) | v2.3.0 |
 | [v220530](https://github.com/sakura-internet/sipf-lib_sample_app_rx_nrf9160/releases/tag/v220530) | v1.7.1 |
 
+### [ファイル送信](https://github.com/sakura-internet/sipf-lib_sample_app_fileupload_nrf9160)
+
+| サンプルプログラムバージョン | nRFConnect SDKバージョン |
+|---|---|
+| [v230315](https://github.com/sakura-internet/sipf-lib_sample_app_fileupload_nrf9160/releases/tag/v230315) | v2.3.0 |
+
+### [ファイル受信](https://github.com/sakura-internet/sipf-lib_sample_app_filedownload_nrf9160)
+
+| サンプルプログラムバージョン | nRFConnect SDKバージョン |
+|---|---|
+| [v230315](https://github.com/sakura-internet/sipf-lib_sample_app_filedownload_nrf9160/releases/tag/v230315) | v2.3.0 |
 
 サンプルプログラムは随時追加する予定です。
 
