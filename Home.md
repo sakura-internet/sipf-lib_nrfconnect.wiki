@@ -90,4 +90,3 @@ Zephyr OSプロジェクトの設定ファイルprj.confで使用する設定パ
 | `CONFIG_SIPF_FILE_REQ_URL_HOST` | SIPF_FILEクライアントの接続先ホスト名 | string | | file.sipf.iot.sakura.ad.jp |
 | `CONFIG_SIPF_FILE_REQ_URL_PATH` | SIPF_AUTHクライアントのエントリポイントのパス名 | string | | /v1/files/%s/ |
 
-有効な設定値については[サンプルプログラムのprj.conf](https://github.com/sakura-internet/sipf-lib_sample_app_tx_nrf9160/blob/540b2edf3698af0e185830b036ff22d4e46eb491/prj.conf#L67-L74)を参考にしてください。
