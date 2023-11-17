@@ -10,6 +10,7 @@ nRF9160のSDKであるnRFConnect SDKと併せて使用します。
 
 | ライブラリバージョン | nRFConnect SDKバージョン |
 |---|---|
+| [v231030](https://github.com/sakura-internet/sipf-lib_nrfconnect/releases/tag/v231030) | v2.4.2 |
 | [v230309](https://github.com/sakura-internet/sipf-lib_nrfconnect/releases/tag/v230309) | v2.2.0, v2.3.0 |
 | [v221015](https://github.com/sakura-internet/sipf-lib_nrfconnect/releases/tag/v221015) | v1.7.1 |
 
