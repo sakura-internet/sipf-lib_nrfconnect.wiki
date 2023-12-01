@@ -19,7 +19,7 @@ nRF9160のSDKであるnRFConnect SDKと併せて使用します。
 本ライブラリを使用したサンプルプログラムは以下の通りです。
 
 ### v231031以降
-#### [サンプルプログラム集](https://github.com/sakura-internet/sipf-lib_nrfconnect_samples/releases/tag/)
+#### [サンプルプログラム集](https://github.com/sakura-internet/sipf-lib_nrfconnect_samples/)
 
 | 対応モノプラライブラリ | サンプルプログラムバージョン |
 |-|-|
